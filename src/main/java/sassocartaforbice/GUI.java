@@ -1,3 +1,5 @@
+package sassocartaforbice;
+
 import javax.swing.*;
 import java.awt.event.ContainerAdapter;
 import java.awt.event.ContainerEvent;
@@ -10,24 +12,25 @@ import javax.swing.JButton;
 
 public class GUI {
     JFrame frame = new JFrame();    //JFrame non deve essere privato
-    private JButton SASSOButton;
-    private JButton FORBICEButton;
-    private JTextField scelta_avversario;
-    private JButton CARTAButton;
-    private JPanel Rootpanel;
-    private JTextField punteggio_NPC;
-    private JTextField punteggio_utente;
-    private JLabel TITOLO;
-    private JButton informations;
-    private JTextField scelta_utente;
-    private JButton NPCButton;
-    private JButton VERIFICAButton;
-    private JTextField Vincitore;
-    private JButton PUNTIButton;
+    JButton SASSOButton = new JButton("SASSO");
+    JButton FORBICEButton = new JButton("FORBICE");
+    JTextField scelta_avversario = new JTextField(12);
+    JButton CARTAButton = new JButton("CARTA");
+    private JPanel Rootpanel = new JPanel(new GridBagLayout());
+    JTextField punteggio_NPC = new JTextField(12);
+    JTextField punteggio_utente = new JTextField(12);
+    private JLabel TITOLO = new JLabel("SASSO CARTA FORBICE");
+    JButton informations = new JButton("INFORMAZIONI");
+    JTextField scelta_utente = new JTextField(12);
+    JButton NPCButton = new JButton("NPC");
+    JButton VERIFICAButton = new JButton("VERIFICA");
+    JTextField Vincitore = new JTextField(12);
+    JButton PUNTIButton = new JButton("PUNTI");
     private int punteggio_finale_UTENTE = 0;
     private int punteggio_finale_NPC = 0;
 
     public GUI(){
+        componi();
         //--------------------------------------------------//
         //con setEnabled(false) faccio che in modo che i componenti non possano essere modificati o cliccati
         scelta_utente.setEnabled(false);
@@ -187,5 +190,40 @@ public class GUI {
                 VERIFICAButton.setEnabled(false);
             }
         });
+    }
+
+    /** Layout scritto a mano: sostituisce GUI.form, che solo IntelliJ sapeva compilare. */
+    private void componi() {
+        Rootpanel.setBackground(new Color(0xE0FFFF));
+        TITOLO.setForeground(Color.RED);
+        aggiungi(TITOLO, 1, 0);
+        aggiungi(informations, 1, 1);
+        aggiungi(CARTAButton, 0, 2);
+        aggiungi(SASSOButton, 1, 2);
+        aggiungi(FORBICEButton, 2, 2);
+        aggiungi(new JLabel("SCELTA UTENTE  ->"), 0, 3);
+        aggiungi(scelta_utente, 1, 3);
+        aggiungi(new JLabel("SCELTA AVVERSARIO ->"), 0, 4);
+        aggiungi(scelta_avversario, 1, 4);
+        aggiungi(NPCButton, 2, 4);
+        aggiungi(new JLabel("PUNTEGGIO UTENTE"), 0, 5);
+        aggiungi(VERIFICAButton, 1, 5);
+        aggiungi(new JLabel("PUNTEGGIO NPC"), 2, 5);
+        aggiungi(punteggio_utente, 0, 6);
+        aggiungi(new JLabel("VINCITORE DEL TURNO E'"), 1, 6);
+        aggiungi(punteggio_NPC, 2, 6);
+        aggiungi(Vincitore, 1, 7);
+        aggiungi(PUNTIButton, 1, 8);
+    }
+
+    private void aggiungi(JComponent componente, int colonna, int riga) {
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = colonna;
+        c.gridy = riga;
+        c.weightx = 1;
+        c.weighty = 1;
+        c.fill = componente instanceof JLabel ? GridBagConstraints.NONE : GridBagConstraints.HORIZONTAL;
+        c.insets = new Insets(2, 4, 2, 4);
+        Rootpanel.add(componente, c);
     }
 }
