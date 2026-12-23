@@ -1,10 +1,13 @@
 package sassocartaforbice;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.Color;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -64,10 +67,24 @@ public enum Tema {
 
     /** Attiva il tema per tutte le finestre create da qui in poi. */
     public void applica() {
+        Tavolozza colori = Tavolozza.di(this);
+        FlatLaf.setGlobalExtraDefaults(Map.of(
+                "@background", esadecimale(colori.sfondo()),
+                "@foreground", esadecimale(colori.testo()),
+                "@accentColor", esadecimale(colori.accento()),
+                "Button.background", esadecimale(colori.carta()),
+                "Button.default.background", esadecimale(colori.accento()),
+                "Button.default.foreground", esadecimale(colori.testoSuAccento()),
+                "Button.arc", "14",
+                "Component.focusWidth", "2"));
         if (this == SCURO) {
             FlatDarkLaf.setup();
         } else {
             FlatLightLaf.setup();
         }
+    }
+
+    private static String esadecimale(Color colore) {
+        return "#%06x".formatted(colore.getRGB() & 0xFFFFFF);
     }
 }
