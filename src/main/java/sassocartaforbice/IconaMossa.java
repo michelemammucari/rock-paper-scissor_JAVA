@@ -65,7 +65,7 @@ public record IconaMossa(Mossa mossa, int lato) implements Icon {
     private static void disegnaSasso(Graphics2D g) {
         g.draw(poligono(true, 12, 66, 22, 38, 46, 20, 72, 26, 89, 52, 82, 78, 28, 82));
         g.draw(poligono(false, 22, 38, 44, 48, 72, 26));
-        g.draw(poligono(false, 44, 48, 50, 81));
+        g.draw(poligono(false, 44, 48, 49, 77));
     }
 
     private static void disegnaCarta(Graphics2D g) {

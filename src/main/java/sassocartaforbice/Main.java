@@ -2,7 +2,12 @@ package sassocartaforbice;
 
 import javax.swing.SwingUtilities;
 
-public class Main {
+/** Punto di avvio del gioco. */
+public final class Main {
+
+    private Main() {
+    }
+
     public static void main(String[] args) {
         Tema tema = Tema.rileva();
         System.setProperty("apple.awt.application.name", "Sasso Carta Forbice");
@@ -10,7 +15,7 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
             tema.applica();
-            new GUI().frame.setVisible(true);
+            new FinestraGioco(tema).setVisible(true);
         });
     }
 }

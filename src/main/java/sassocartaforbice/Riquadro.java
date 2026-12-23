@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 /** Riquadro di un giocatore: nome, mossa in grande e punti. */
-class Riquadro extends JPanel {
+final class Riquadro extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
@@ -68,7 +68,7 @@ class Riquadro extends JPanel {
     }
 
     /** Icona della mossa che cresce insieme alla finestra. */
-    private static class Disegno extends JComponent {
+    private final class Disegno extends JComponent {
 
         private static final long serialVersionUID = 1L;
         private static final int LATO_MASSIMO = 180;
@@ -89,6 +89,7 @@ class Riquadro extends JPanel {
             }
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            g2.setColor(colori.bordo());
             g2.setFont(getFont().deriveFont(Font.BOLD, lato * 0.6f));
             FontMetrics misure = g2.getFontMetrics();
             g2.drawString("?", (getWidth() - misure.stringWidth("?")) / 2,
