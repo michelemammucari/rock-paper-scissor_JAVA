@@ -8,6 +8,8 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -86,6 +88,13 @@ public final class FinestraGioco extends JFrame {
         setMinimumSize(getSize());
         setSize(new Dimension(getWidth() + 80, getHeight() + 60));
         setLocationRelativeTo(null);
+        // Il focus si può assegnare solo a finestra aperta.
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+                mosse.get(Mossa.SASSO).requestFocusInWindow();
+            }
+        });
     }
 
     // ---- Composizione ----
